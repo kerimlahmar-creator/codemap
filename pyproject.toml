@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codemap"
+dynamic = ["version"]
+description = "Interactive map of any repo: imports, calls, runtime data flow, hotspots and the blast radius of a change."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = []
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Software Development :: Documentation",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.scripts]
+codemap = "codemap.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "codemap._version.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["codemap*"]
+
+[tool.setuptools.package-data]
+codemap = ["web/*.html", "web/*.css", "web/*.js", "web/icons/*.svg", "web/vendor/*.js", "web/vendor/licenses/*.txt"]

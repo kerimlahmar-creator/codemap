@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="codemap __CODEMAP_VERSION__">
+<title>__CODEMAP_TITLE__ · codemap</title>
+<script>
+  // pick the theme before anything paints: saved choice, else the system setting
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("codemap-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<!--CODEMAP_LIBS-->
+<style>
+/*CODEMAP_CSS*/
+</style>
+</head>
+<body>
+<!--CODEMAP_ICONS-->
+<div id="app">
+  <header class="toolbar">
+    <div class="brand">
+      <svg class="icon brand-icon"><use href="#i-network"/></svg>
+      <span class="brand-name">codemap</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-repo">__CODEMAP_TITLE__</span>
+    </div>
+
+    <div class="search">
+      <svg class="icon"><use href="#i-search"/></svg>
+      <input type="search" id="search" placeholder="Search files and functions" autocomplete="off" spellcheck="false"
+             aria-label="Search files and functions" aria-controls="results">
+      <kbd>/</kbd>
+      <div id="results" class="menu results" role="listbox" hidden></div>
+    </div>
+
+    <div class="tools">
+      <div class="segmented" role="tablist" aria-label="What each dot is">
+        <button id="viewFiles" role="tab" data-view="files" title="Each dot is a file">
+          <svg class="icon"><use href="#i-file-code"/></svg><span>Files</span></button>
+        <button id="viewFunctions" role="tab" data-view="functions" title="Each dot is a function">
+          <svg class="icon"><use href="#i-square-function"/></svg><span>Functions</span></button>
+      </div>
+
+      <div class="dropdown">
+        <button class="btn" id="layoutBtn" aria-haspopup="true" title="Layout">
+          <svg class="icon"><use href="#i-layers"/></svg><span id="layoutName">Force</span>
+          <svg class="icon chev"><use href="#i-chevron-right"/></svg></button>
+        <div class="menu" id="layoutMenu" hidden>
+          <button data-layout="force"><b>Force</b><small>Related files pull together</small></button>
+          <button data-layout="layers"><b>Layers</b><small>Entry points on top, shared code at the bottom</small></button>
+          <button data-layout="folders"><b>Folders</b><small>Files grouped in their folder boxes</small></button>
+          <button data-layout="hubs"><b>Hubs</b><small>Most imported files in the centre</small></button>
+          <button data-layout="grid"><b>Grid</b><small>Tidy rows, no physics</small></button>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <button class="btn" id="viewBtn" aria-haspopup="true" title="What to show">
+          <svg class="icon"><use href="#i-sliders-horizontal"/></svg><span>View</span>
+          <span class="count" id="viewCount" hidden></span></button>
+        <div class="menu switches" id="viewMenu" hidden>
+          <label id="flowL"><svg class="icon"><use href="#i-waypoints"/></svg>
+            <span><b>Data flow</b><small>Remotes, services, HTTP calls, events</small></span><input type="checkbox" id="flow"></label>
+          <label id="heatL"><svg class="icon"><use href="#i-flame"/></svg>
+            <span><b>Hotspots</b><small>Colour by how often files change</small></span><input type="checkbox" id="heat"></label>
+          <label id="diffL"><svg class="icon"><use href="#i-git-compare"/></svg>
+            <span><b>Diff</b><small>What changed and what it can break</small></span><input type="checkbox" id="diff"></label>
+          <hr>
+          <label id="collapseL"><svg class="icon"><use href="#i-fold-vertical"/></svg>
+            <span><b>Collapse folders</b><small>Big folders as one dot until opened</small></span><input type="checkbox" id="collapse"></label>
+          <label id="hideIsoL"><svg class="icon"><use href="#i-eye-off"/></svg>
+            <span><b>Hide unconnected</b><small>Files with no links at all</small></span><input type="checkbox" id="hideIso"></label>
+        </div>
+      </div>
+
+      <button class="btn icon-only" id="theme" title="Light / dark">
+        <svg class="icon"><use href="#i-sun"/></svg></button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <div id="cy" aria-label="Code map"></div>
+    <div id="note" class="float note" hidden></div>
+    <div id="legend" class="float legend"></div>
+    <div class="float zoom">
+      <button id="zoomIn" title="Zoom in">+</button>
+      <button id="zoomOut" title="Zoom out">−</button>
+      <button id="fit" title="Fit everything (F)"><svg class="icon"><use href="#i-scan"/></svg></button>
+      <button id="locate" title="Centre on the selection"><svg class="icon"><use href="#i-locate-fixed"/></svg></button>
+    </div>
+    <div id="tip" class="float tip" hidden></div>
+    <div id="loading" class="loading"><svg class="icon spin"><use href="#i-loader-circle"/></svg><span>Drawing the map…</span></div>
+  </main>
+
+  <aside id="panel" aria-live="polite"></aside>
+</div>
+<script>
+/*CODEMAP_JS*/
+</script>
+<!--CODEMAP_LICENSES-->
+</body>
+</html>

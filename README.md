@@ -2,6 +2,8 @@
 
 **Point it at any repo, get an interactive map of your code.** See which files talk to which, where data flows at runtime, where your import cycles are, and exactly what breaks if you change a file or function.
 
+**No AI. No tokens. Your code never leaves your machine.** codemap reads your code directly, so the map is exact, takes seconds, and is the same every time you run it.
+
 - One command, one HTML file that works offline. No server, no account, no telemetry.
 - Zero Python dependencies: pure standard library (3.9+).
 - Python, JavaScript/TypeScript, Go, Rust, Java, C# and Lua/Luau (including Roblox).
@@ -23,6 +25,20 @@ The map opens in your browser. [Try the live demo](https://kerimlahmar-creator.g
 git clone https://github.com/kerimlahmar-creator/codemap && cd codemap
 python3 -m codemap path/to/repo
 ```
+
+## Why not ask an AI to draw the map?
+
+AI-drawn maps are great for a plain-English tour of an app. codemap is for when you need to trust the answer:
+
+| | AI-drawn map | codemap |
+|---|---|---|
+| **Accuracy** | A summary of what the model read; it can miss or invent links | Every import and call it shows is in the code |
+| **Same input, same map** | Can change between runs | Always identical, so it works in CI and code review |
+| **Speed and cost** | Minutes, and uses AI credits | Seconds, free, even on thousands of files |
+| **Privacy** | Your code is sent to an AI provider | Nothing leaves your machine; the map works offline |
+| **Needs** | An AI coding tool and an account | Python |
+
+They work well together: use an AI tour to learn what the parts are for, and codemap to see exactly what a change will break.
 
 ## What you get
 
